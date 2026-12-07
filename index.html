@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Questões de Informática</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, sóbrio como um caderno de prova bem impresso
+   IDEA a folha de prova com a ficha técnica ao lado (o "Vade Mecum" da informática)
+   PICTURE o próprio cartão de questão, grande, logo abaixo do título e dos filtros
+   COLOUR branco, tinta #121212, vermelho de marcação #e3120b, ardósia #2e6f8e
+   TYPE Source Serif 4 no enunciado, Inter na interface
+   LAYOUT coluna única de leitura (até 860px), filtros compactos no topo; no celular tudo empilha */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e171c);--ink:light-dark(#121212,#e8eef1);--mute:light-dark(#5b6670,#9fb0ba);--line:light-dark(#dfe4e8,#2a3a44);--panel:light-dark(#f2f6f8,#15222a);--card:light-dark(#ffffff,#15222a);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7cc3e2);--ok:light-dark(#1d7a46,#5fd39a);--okbg:light-dark(#e8f6ee,#123526);--badbg:light-dark(#fdecea,#3a1715);--note:light-dark(#fff8db,#2b2714);--noteline:light-dark(#e6cf6e,#6b5d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding-block:20px 64px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font:600 clamp(28px,5vw,40px)/1.08 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;margin:6px 0 4px}
+.kick{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mute)}
+.kick i{width:12px;height:12px;background:var(--red);display:inline-block}
+.sub{color:var(--mute);margin:0 0 14px;font-size:14px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tabs button{all:unset;cursor:pointer;padding:10px 14px;min-height:24px;font-weight:500;font-size:14px;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+.panel{background:var(--panel);border-radius:12px;padding:14px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px 10px}
+label.f{font-size:12px;font-weight:600;color:var(--mute);display:block}
+select,input[type=search],textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;margin-top:4px}
+.btn{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--slate);border-color:var(--slate);color:#fff}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.count{margin-left:auto;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.card{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:clamp(14px,3vw,20px);margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--panel)}
+.tag.t{color:var(--slate);font-weight:600}
+.tag.o{background:none;border:1px solid var(--line)}
+.tag.g{background:none;border:1px solid var(--red);color:var(--red)}
+.enun{font:17px/1.6 "Source Serif 4",Georgia,serif;white-space:pre-line;margin:0 0 14px;overflow-wrap:anywhere}
+.alt{display:flex;gap:8px;margin-bottom:8px}
+.alt>button.a{flex:1;display:flex;gap:10px;text-align:left;font:15px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;cursor:pointer;overflow-wrap:anywhere}
+.alt>button.a:hover{border-color:var(--mute)}
+.alt>button.a b{flex:0 0 22px}
+.alt.cut>button.a{text-decoration:line-through;opacity:.45}
+.alt.sel>button.a{border-color:var(--slate);box-shadow:inset 0 0 0 1px var(--slate)}
+.alt.right>button.a{border-color:var(--ok);background:var(--okbg)}
+.alt.wrong>button.a{border-color:var(--red);background:var(--badbg)}
+.alt>button.s{flex:0 0 44px;border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer;color:var(--mute);font-size:16px}
+.alt.cut>button.s{background:var(--panel);color:var(--ink)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fb{margin-top:12px;border-radius:10px;padding:12px 14px;font-size:14px;white-space:pre-line}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.fb strong{display:block;margin-bottom:4px;font-size:15px}
+.ficha{margin-top:12px;border-left:3px solid var(--slate);padding:6px 0 6px 14px;font:15px/1.6 "Source Serif 4",Georgia,serif;white-space:pre-line}
+.ficha h4{font:600 13px Inter,sans-serif;color:var(--slate);margin:0 0 4px}
+.ficha .v{margin-top:10px;border-left-color:var(--red)}
+.note{margin-top:12px;background:var(--note);border:1px solid var(--noteline);border-radius:10px;padding:10px 12px}
+.note label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--mute)}
+.note textarea{background:transparent;border:0;padding:6px 0 0;margin:0;min-height:84px;resize:vertical;font:15px/1.55 Inter,system-ui,sans-serif}
+.note textarea:focus{outline:none}
+.btn.has{border-color:var(--noteline);background:var(--note)}
+.src{font-size:12px;color:var(--mute);margin-top:10px}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+.pager{display:flex;justify-content:center;gap:8px;align-items:center;margin-top:8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-bottom:18px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
+.kpi b{display:block;font:600 30px/1.1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin-bottom:12px;font-size:14px}
+.bar .tr{grid-column:1/-1;height:8px;border-radius:4px;background:var(--panel)}
+.bar .tr i{display:block;height:8px;border-radius:4px}
+.bar span{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+.simbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:16px}
+.clock{font:600 18px ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.exp{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.exp h3{font-size:15px;margin:0 0 2px}
+.exp p{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.chk{display:flex;gap:6px;align-items:center;font-size:14px}
+.chk input{width:18px;height:18px;margin:0}
+.msg{font-size:14px;margin-top:10px;white-space:pre-line}
+.msg.err{color:var(--red)}.msg.ok{color:var(--ok)}
+.desk-only{display:none}
+@media(min-width:900px) and (hover:hover) and (pointer:fine){.desk-only{display:revert}}
+@media(max-width:600px){.count{margin-left:0;width:100%}select,input[type=search]{padding:7px 8px}.panel{padding:12px}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="kick"><i></i><span id="sum">Carregando questões…</span></div>
+  <h1>Questões de Informática</h1>
+  <p class="sub">Provas reais de PF, PC, PM, Polícia Penal, Guarda e tribunais, com gabarito oficial, mais um bloco de questões inéditas de Inteligência Artificial geradas por IA. Cada questão tem ficha técnica e comentário de cada alternativa.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="q" aria-selected="true">Questões</button>
+    <button role="tab" data-t="s" aria-selected="false">Simulado</button>
+    <button role="tab" data-t="d" aria-selected="false">Desempenho</button>
+  </div>
+
+  <section id="v-q">
+    <div class="panel">
+      <label class="f" for="fq">Buscar no enunciado<input type="search" id="fq" placeholder="Ex.: backup, Ctrl+Shift+N, SOMASE, overfitting"></label>
+      <div class="grid" style="margin-top:10px">
+        <label class="f" for="fa">Tópico<select id="fa"></select></label>
+        <label class="f" for="fb">Banca<select id="fb"></select></label>
+        <label class="f" for="fo">Órgão<select id="fo"></select></label>
+        <label class="f" for="fy">Ano<select id="fy"></select></label>
+        <label class="f" for="ft">Tipo<select id="ft"><option value="">Todos</option><option value="me">Múltipla escolha</option><option value="ce">Certo/Errado</option></select></label>
+        <label class="f" for="fg">Origem<select id="fg"><option value="">Todas</option><option value="real">Provas reais</option><option value="gerada">Inéditas (geradas por IA)</option></select></label>
+        <label class="f" for="fs">Situação<select id="fs"><option value="">Todas</option><option value="n">Não resolvidas</option><option value="a">Acertadas</option><option value="e">Erradas</option><option value="w" class="desk-only">Com anotação</option></select></label>
+      </div>
+      <div class="row">
+        <button class="btn red" id="erros">Caderno de erros</button>
+        <button class="btn" id="limpar">Limpar filtros</button>
+        <span class="count" id="cnt"></span>
+      </div>
+    </div>
+    <div id="list"></div>
+    <div class="pager" id="pager"></div>
+  </section>
+
+  <section id="v-s" hidden></section>
+  <section id="v-d" hidden></section>
+</div>
+
+<script>
+{
+const ARTS=["Windows e Linux","Microsoft Office (Word, Excel, PowerPoint)","LibreOffice (Writer, Calc, Impress)","Redes de Computadores e Internet","Segurança da Informação e Malwares","Navegadores e Correio Eletrônico","Hardware e Periféricos","Computação em Nuvem e Backup","Banco de Dados e Big Data","Inteligência Artificial"];
+const ABC="ABCDE",PER=15;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const DESKQ=matchMedia("(min-width:900px) and (hover:hover) and (pointer:fine)");
+let DESK=DESKQ.matches;
+let Q=[],ans=ld("qi_ans",{}),notes=ld("qi_notes",{}),cut={},open={},noteOpen={},page=0,sim=null,tick=null,simF=ld("qi_simf",{a:"",b:"",y:"",t:"",g:"",n:"20",p:""});
+const isCE=q=>q.alts.length===2&&q.alts[0]==="Certo";
+const key=q=>String(q.id);
+const hasNote=k=>!!(notes[k]&&notes[k].trim());
+const uniq=k=>[...new Set(Q.map(q=>String(q[k]??"")))].filter(Boolean);
+const artsIn=()=>[...ARTS.filter(a=>Q.some(q=>q.art===a)),...uniq("art").filter(a=>!ARTS.includes(a))];
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+
+function fillSel(){const opt=(id,vals)=>{const el=$(id),cur=el.value;el.innerHTML='<option value="">Todos</option>'+vals.map(v=>`<option>${esc(v)}</option>`).join("");el.value=vals.map(String).includes(cur)?cur:""};
+  opt("fa",artsIn());opt("fb",uniq("banca").sort());opt("fo",uniq("orgao").sort());opt("fy",uniq("ano").sort().reverse())}
+
+function filtered(){const t=$("fq").value.trim().toLowerCase(),a=$("fa").value,b=$("fb").value,o=$("fo").value,y=$("fy").value,tp=$("ft").value,g=$("fg").value,s=$("fs").value;
+  return Q.filter(q=>(!t||(q.enun+" "+q.alts.join(" ")).toLowerCase().includes(t))&&(!a||q.art===a)&&(!b||q.banca===b)&&(!o||q.orgao===o)&&(!y||String(q.ano)===y)&&(!tp||(tp==="ce")===isCE(q))&&(!g||q.tipo===g)&&(!s||(s==="n"&&ans[key(q)]==null)||(s==="a"&&ans[key(q)]===q.gab)||(s==="e"&&ans[key(q)]!=null&&ans[key(q)]!==q.gab)||(s==="w"&&hasNote(key(q)))))}
+
+function noteBox(k){return `<div class="note"><label for="nt-${esc(k)}"><span>Minha anotação</span><span data-saved="${esc(k)}"></span></label><textarea id="nt-${esc(k)}" data-note="${esc(k)}" placeholder="Escreva aqui seu resumo, macete ou dúvida sobre esta questão. Fica salvo neste navegador.">${esc(notes[k]||"")}</textarea></div>`}
+
+function card(q,ch,show,mode){const k=key(q),c=cut[k]||[],ce=isCE(q);
+  const alts=q.alts.map((x,i)=>{let cl="alt";if(c.includes(i))cl+=" cut";if(show){if(i===q.gab)cl+=" right";else if(i===ch)cl+=" wrong"}else if(ch===i)cl+=" sel";
+    return `<div class="${cl}"><button class="a" data-m="${mode}" data-k="${esc(k)}" data-i="${i}" ${show?"disabled":""}><b>${ce?"":ABC[i]+")"}</b><span>${esc(x)}</span></button>${ce?"":`<button class="s" title="Riscar alternativa" aria-label="Riscar alternativa ${ABC[i]}" aria-pressed="${c.includes(i)}" data-cut="${esc(k)}" data-i="${i}">✂</button>`}</div>`}).join("");
+  const fb=show?`<div class="fb ${ch===q.gab?"ok":"no"}"><strong>${ch===q.gab?"Você acertou.":"Você marcou "+(ce?q.alts[ch]:ABC[ch])+"."}</strong>${esc(q.com)}</div>`:"";
+  const fi=open[k]?`<div class="ficha"><h4>Ficha técnica</h4>${esc(q.lei)}${q.alt?`<div class="ficha v"><h4>Diferença de versão</h4>${esc(q.alt)}</div>`:""}</div>`:"";
+  const nb=DESK?`<button class="btn${hasNote(k)?" has":""}" data-nt="${esc(k)}">${noteOpen[k]?"Fechar anotação":hasNote(k)?"Ver anotação":"Anotar"}</button>`:"";
+  return `<article class="card"><div class="tags"><span class="tag t">${esc(q.art)}</span><span class="tag o">${esc([q.banca,q.orgao,q.cargo,q.ano].filter(Boolean).join(" · "))}</span>${q.tipo==="gerada"?'<span class="tag g">Inédita · gerada por IA</span>':""}</div>
+  <p class="enun">${esc(q.enun)}</p>${alts}
+  <div class="acts"><button class="btn" data-fi="${esc(k)}">${open[k]?"Ocultar ficha técnica":"Ficha técnica"}</button>${nb}${mode==="q"&&ch!=null?`<button class="btn" data-redo="${esc(k)}">Refazer</button>`:""}</div>${fi}${DESK&&noteOpen[k]?noteBox(k):""}${fb}
+  ${q.fonte?`<div class="src">${esc(q.fonte)}</div>`:""}</article>`}
+
+function render(){const L=filtered(),pages=Math.max(1,Math.ceil(L.length/PER));if(page>=pages)page=pages-1;
+  $("cnt").textContent=L.length+" de "+Q.length+" questões";
+  $("list").innerHTML=L.length?L.slice(page*PER,page*PER+PER).map(q=>card(q,ans[key(q)],ans[key(q)]!=null,"q")).join(""):'<p class="empty">Nenhuma questão com esses filtros.</p>';
+  $("pager").innerHTML=pages>1?`<button class="btn" data-pg="-1" ${page?"":"disabled"}>Anterior</button><span class="count" style="margin:0">Página ${page+1} de ${pages}</span><button class="btn" data-pg="1" ${page<pages-1?"":"disabled"}>Próxima</button>`:"";
+  renderD()}
+function rerender(){render();if(sim)renderS()}
+
+/* ---------- Simulado ---------- */
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function simPool(){const f=simF;return Q.filter(q=>(!f.a||q.art===f.a)&&(!f.b||q.banca===f.b)&&(!f.y||String(q.ano)===f.y)&&(!f.t||(f.t==="ce")===isCE(q))&&(!f.g||q.tipo===f.g)&&(!f.p||(f.p==="n"&&ans[key(q)]==null)||(f.p==="e"&&ans[key(q)]!=null&&ans[key(q)]!==q.gab)))}
+function sel(id,label,cur,opts){return `<label class="f" for="${id}">${label}<select id="${id}" data-sf="${id.slice(1)}">${opts.map(([v,t])=>`<option value="${esc(v)}" ${String(v)===String(cur)?"selected":""}>${esc(t)}</option>`).join("")}</select></label>`}
+function renderS(){const v=$("v-s");
+  if(!sim){const f=simF,all=[["","Todos"]],pool=simPool(),n=+f.n,take=n?Math.min(n,pool.length):pool.length;
+    v.innerHTML=`<div class="panel"><p style="margin:0 0 10px">Escolha os filtros do simulado. O resultado e os comentários aparecem só ao finalizar.</p><div class="grid">
+     ${sel("sa","Tópico",f.a,all.concat(artsIn().map(x=>[x,x])))}
+     ${sel("sb","Banca",f.b,all.concat(uniq("banca").sort().map(x=>[x,x])))}
+     ${sel("sy","Ano",f.y,all.concat(uniq("ano").sort().reverse().map(x=>[x,x])))}
+     ${sel("st","Tipo",f.t,[["","Todos"],["me","Múltipla escolha"],["ce","Certo/Errado"]])}
+     ${sel("sg","Origem",f.g,[["","Todas"],["real","Provas reais"],["gerada","Inéditas (IA)"]])}
+     ${sel("sp","Prioridade",f.p,[["","Todas as questões"],["n","Só não resolvidas"],["e","Só erradas"]])}
+     ${sel("sn","Quantidade",f.n,[["10","10"],["20","20"],["30","30"],["0","Todas"]])}</div>
+     <div class="row"><button class="btn pri" id="sgo" ${pool.length?"":"disabled"}>Iniciar simulado</button><span class="count">${pool.length} ${pool.length===1?"questão atende":"questões atendem"} aos filtros · o simulado terá ${take}</span></div>
+     <div class="exp"><h3>Exportar</h3><p>Baixa um simulado só com as questões desses filtros, sorteadas na quantidade escolhida.</p><div class="grid">
+      ${sel("sx","Formato",f.x||"html",[["html","Caderno para imprimir ou salvar em PDF (.html)"],["json","Dados no formato do site (.json)"]])}</div>
+      <div class="row"><label class="chk"><input type="checkbox" id="xg" ${f.xg===false?"":"checked"}>Incluir gabarito e comentários no final</label>${DESK?`<label class="chk"><input type="checkbox" id="xn" ${f.xn?"checked":""}>Incluir minhas anotações</label>`:""}</div>
+      <div class="row"><button class="btn" id="sexp" ${pool.length?"":"disabled"}>Exportar</button><span class="msg" id="xmsg" style="margin:0"></span></div></div></div>`;return}
+  const el=sim.fim?sim.dur:Math.floor((Date.now()-sim.ini)/1000),hit=sim.qs.filter(q=>sim.ans[key(q)]===q.gab).length;
+  v.innerHTML=`<div class="simbar"><span class="clock">${fmt(el)}</span>${sim.fim?`<b>Resultado: ${hit}/${sim.qs.length} (${Math.round(100*hit/sim.qs.length)}%)</b><span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="sexp2">Exportar este simulado</button><button class="btn" id="snew">Novo simulado</button></span>`:`<span class="count" style="margin:0">${Object.keys(sim.ans).length}/${sim.qs.length} respondidas</span><button class="btn pri" id="send" style="margin-left:auto">Finalizar</button>`}</div><div class="msg" id="xmsg2"></div>`+sim.qs.map(q=>card(q,sim.ans[key(q)],sim.fim,"s")).join("")}
+function draw(){let P=simPool();for(let i=P.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[P[i],P[j]]=[P[j],P[i]]}const n=+simF.n;return n?P.slice(0,n):P}
+function startSim(){const P=draw();if(!P.length)return;
+  sim={qs:P,ans:{},ini:Date.now(),fim:false};clearInterval(tick);tick=setInterval(()=>{const c=document.querySelector("#v-s .clock");if(c&&sim&&!sim.fim)c.textContent=fmt(Math.floor((Date.now()-sim.ini)/1000))},1000);renderS();scrollTo(0,0)}
+function endSim(){sim.fim=true;sim.dur=Math.floor((Date.now()-sim.ini)/1000);clearInterval(tick);Object.assign(ans,sim.ans);sv("qi_ans",ans);renderS();render();scrollTo(0,0)}
+
+/* ---------- Exportar ---------- */
+function filtLine(){const f=simF,p=[];if(f.a)p.push("Tópico: "+f.a);if(f.b)p.push("Banca: "+f.b);if(f.y)p.push("Ano: "+f.y);if(f.t)p.push("Tipo: "+(f.t==="ce"?"Certo/Errado":"Múltipla escolha"));if(f.g)p.push("Origem: "+(f.g==="real"?"provas reais":"inéditas (IA)"));if(f.p)p.push(f.p==="n"?"só não resolvidas":"só erradas");return p.length?p.join(" · "):"Sem filtros (todas as questões)"}
+function buildHTML(qs,withGab,withNotes,titulo){const L=x=>esc(x);
+  const body=qs.map((q,i)=>{const ce=isCE(q),k=key(q);return `<section class="q"><div class="h"><b>Questão ${i+1}</b><span>${L(q.art)} · ${L([q.banca,q.orgao,q.cargo,q.ano].filter(Boolean).join(" · "))}${q.tipo==="gerada"?" · gerada por IA":""}</span></div><p class="e">${L(q.enun)}</p><ol class="${ce?"ce":""}">${q.alts.map((a,j)=>`<li><b>${ce?"(  )":ABC[j]+")"}</b> ${L(a)}</li>`).join("")}</ol>${withNotes&&hasNote(k)?`<div class="n"><b>Minha anotação:</b> ${L(notes[k])}</div>`:""}</section>`}).join("");
+  const sheet=`<section class="g"><h2>Folha de respostas</h2><div class="fr">${qs.map((q,i)=>`<span>${i+1}. ____</span>`).join("")}</div></section>`;
+  const gab=withGab?`<section class="g pb"><h2>Gabarito</h2><div class="fr">${qs.map((q,i)=>`<span>${i+1}. <b>${isCE(q)?q.alts[q.gab]:ABC[q.gab]}</b></span>`).join("")}</div><h2>Comentários</h2>${qs.map((q,i)=>`<div class="c"><b>Questão ${i+1}</b><p>${L(q.com)}</p>${q.lei?`<p class="l"><i>Ficha técnica:</i> ${L(q.lei)}</p>`:""}${q.fonte?`<p class="s">${L(q.fonte)}</p>`:""}</div>`).join("")}</section>`:"";
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${L(titulo)}</title><style>body{font:15px/1.55 Georgia,"Times New Roman",serif;color:#121212;max-width:780px;margin:0 auto;padding:28px 20px}h1{font:600 28px/1.15 Georgia,serif;margin:0 0 4px}.m{font:13px Arial,sans-serif;color:#5b6670;margin:0 0 18px;border-bottom:2px solid #e3120b;padding-bottom:10px}.q{break-inside:avoid;border-bottom:1px solid #dfe4e8;padding:12px 0}.h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:13px Arial,sans-serif;color:#5b6670}.h b{color:#121212}.e{white-space:pre-line;margin:6px 0}ol{list-style:none;padding:0;margin:0}li{margin:4px 0}ol.ce li{display:inline-block;margin-right:22px}.n{font:13px Arial,sans-serif;background:#fff8db;border:1px solid #e6cf6e;border-radius:6px;padding:6px 8px;margin-top:6px;white-space:pre-line}h2{font:600 18px Arial,sans-serif;margin:22px 0 8px}.fr{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;font:14px Arial,sans-serif}.c{break-inside:avoid;border-bottom:1px solid #dfe4e8;padding:8px 0;font-size:14px}.c p{white-space:pre-line;margin:4px 0}.l{color:#2e6f8e}.s{font:12px Arial,sans-serif;color:#5b6670}@media print{.pb{break-before:page}body{padding:0}}</style></head><body><h1>${L(titulo)}</h1><p class="m">${qs.length} questões · ${L(filtLine())} · gerado em ${new Date().toLocaleDateString("pt-BR")}. Para PDF: Arquivo › Imprimir › Salvar como PDF.</p>${body}${sheet}${gab}</body></html>`}
+async function doExport(qs,msgId){const m=$(msgId);if(!qs.length){m.className="msg err";m.textContent="Nenhuma questão para exportar com esses filtros.";return}
+  const fmtSel=simF.x||"html",withGab=simF.xg!==false,withNotes=DESK&&!!simF.xn,base="Simulado Informatica "+today();
+  const data=fmtSel==="json"?"[\n"+qs.map(q=>JSON.stringify(q)).join(",\n")+"\n]":buildHTML(qs,withGab,withNotes,"Simulado de Informática");
+  const filename=base+(fmtSel==="json"?".json":".html");
+  m.className="msg";m.textContent="Preparando "+filename+"…";
+  let dl=null;try{dl=await window.claude?.use?.("downloads")}catch(e){}
+  if(!dl){try{const blob=new Blob([data],{type:fmtSel==="json"?"application/json":"text/html"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);m.className="msg ok";m.textContent=qs.length+" questões exportadas em "+filename+"."}catch(e){m.className="msg err";m.textContent="Não foi possível exportar neste navegador."}return}
+  try{await dl.save({filename,data});m.className="msg ok";m.textContent=qs.length+" questões exportadas em "+filename+"."}
+  catch(e){m.className="msg err";m.textContent=e&&e.code==="declined"?"Download cancelado.":e&&e.code==="rate_limited"?"Já há um download aguardando confirmação. Tente de novo em instantes.":e&&e.code==="host_unavailable"?"Este aplicativo não salva arquivos. Abra o site em um navegador ou no computador.":"Não foi possível exportar agora."}}
+
+/* ---------- Desempenho ---------- */
+function renderD(){const R=Q.filter(q=>ans[key(q)]!=null),A=R.filter(q=>ans[key(q)]===q.gab).length,pct=R.length?Math.round(100*A/R.length):0,nn=Object.keys(notes).filter(hasNote).length;
+  const g={};R.forEach(q=>{const k=q.art;g[k]=g[k]||{n:0,a:0};g[k].n++;if(ans[key(q)]===q.gab)g[k].a++});
+  const rows=Object.entries(g).map(([k,v])=>({k,n:v.n,p:Math.round(100*v.a/v.n)})).sort((x,y)=>x.p-y.p);
+  const col=p=>p>=80?"var(--ok)":p>=60?"#c98a00":"var(--red)";
+  $("v-d").innerHTML=`<div class="kpis"><div class="kpi"><b>${R.length}</b><span>respondidas de ${Q.length}</span></div><div class="kpi"><b>${A}</b><span>acertos</span></div><div class="kpi"><b>${pct}%</b><span>aproveitamento</span></div>${DESK?`<div class="kpi"><b>${nn}</b><span>anotações</span></div>`:""}</div>
+  <h3 style="margin:0 0 10px">Por tópico, do mais fraco ao mais forte</h3>${rows.length?rows.map(r=>`<div class="bar"><div>${esc(r.k)}</div><span>${r.p}% · ${r.n} ${r.n>1?"questões":"questão"}</span><div class="tr"><i style="width:${r.p}%;background:${col(r.p)}"></i></div></div>`).join(""):'<p class="empty">Responda questões para ver seu desempenho por tópico.</p>'}
+  <div class="row"><button class="btn" id="zero">Zerar progresso</button><span class="msg" id="zmsg" style="margin:0"></span></div>`}
+
+/* ---------- eventos ---------- */
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;
+  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));["q","s","d"].forEach(t=>$("v-"+t).hidden=t!==b.dataset.t);
+  if(b.dataset.t==="s")renderS();if(b.dataset.t==="d")renderD()});
+["fq","fa","fb","fo","fy","ft","fg","fs"].forEach(id=>$(id).addEventListener("input",()=>{page=0;render()}));
+$("erros").onclick=()=>{$("fs").value="e";page=0;render()};
+$("limpar").onclick=()=>{["fq","fa","fb","fo","fy","ft","fg","fs"].forEach(id=>$(id).value="");page=0;render()};
+$("v-s").addEventListener("change",e=>{const t=e.target;if(t.dataset.sf){simF[t.dataset.sf]=t.value;sv("qi_simf",simF);renderS()}else if(t.id==="xg"){simF.xg=t.checked;sv("qi_simf",simF)}else if(t.id==="xn"){simF.xn=t.checked;sv("qi_simf",simF)}});
+let ntT=null;
+document.addEventListener("input",e=>{const t=e.target;if(!t.dataset||!t.dataset.note)return;const k=t.dataset.note;notes[k]=t.value;if(!t.value.trim())delete notes[k];clearTimeout(ntT);
+  const s=document.querySelector(`[data-saved="${CSS.escape(k)}"]`);if(s)s.textContent="Salvando…";
+  ntT=setTimeout(()=>{sv("qi_notes",notes);document.querySelectorAll(`[data-saved="${CSS.escape(k)}"]`).forEach(x=>x.textContent="Salvo");document.querySelectorAll(`[data-nt="${CSS.escape(k)}"]`).forEach(b=>b.classList.toggle("has",hasNote(k)))},400)});
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.pg){page+=+t.dataset.pg;render();$("list").scrollIntoView({block:"start"});return}
+  if(t.dataset.cut){const k=t.dataset.cut,i=+t.dataset.i,c=cut[k]||[];cut[k]=c.includes(i)?c.filter(x=>x!==i):[...c,i];rerender();return}
+  if(t.dataset.fi){open[t.dataset.fi]=!open[t.dataset.fi];rerender();return}
+  if(t.dataset.nt){const k=t.dataset.nt;sv("qi_notes",notes);noteOpen[k]=!noteOpen[k];rerender();if(noteOpen[k]){const a=document.getElementById("nt-"+k);if(a){a.focus();a.setSelectionRange(a.value.length,a.value.length)}}return}
+  if(t.dataset.redo){delete ans[t.dataset.redo];sv("qi_ans",ans);render();return}
+  if(t.classList.contains("a")&&t.dataset.k){const k=t.dataset.k,i=+t.dataset.i;if(t.dataset.m==="s"){if(!sim.fim){sim.ans[k]=i;renderS()}}else{ans[k]=i;sv("qi_ans",ans);render()}return}
+  if(t.id==="sgo")startSim();else if(t.id==="send")endSim();else if(t.id==="snew"){sim=null;renderS()}
+  else if(t.id==="sexp")doExport(draw(),"xmsg");else if(t.id==="sexp2")doExport(sim.qs,"xmsg2");
+  else if(t.id==="zero"){if(t.dataset.c){ans={};sv("qi_ans",ans);render();renderD()}else{t.dataset.c=1;t.textContent="Confirmar: apagar todo o progresso";$("zmsg").textContent="Clique de novo para confirmar. As anotações não são apagadas."}}});
+DESKQ.addEventListener("change",e=>{DESK=e.matches;if(!DESK&&$("fs").value==="w")$("fs").value="";rerender()});
+
+/* ---------- carga ---------- */
+fetch("questoes.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{Q=d;const real=Q.filter(q=>q.tipo==="real").length;
+  $("sum").textContent=Q.length+" questões · "+real+" de provas reais · "+(Q.length-real)+" inéditas de IA";fillSel();render()})
+ .catch(()=>{$("sum").textContent="Não foi possível carregar o banco de questões.";render()});
+}
+</script>
+
+</body>
+</html>

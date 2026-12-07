@@ -1,0 +1,122 @@
+[
+  {
+    "id": "PCPE23-34",
+    "banca": "Cebraspe",
+    "orgao": "PC-PE",
+    "cargo": "Agente de Polícia",
+    "ano": 2023,
+    "disc": "Informática",
+    "art": "Microsoft Office (Word, Excel, PowerPoint)",
+    "lei": "=SUBSTITUIR(texto; texto_antigo; novo_texto; [nº_da_ocorrência]): troca ocorrências de um trecho por outro; aninhada, remove vários caracteres.\n=PROCURAR(texto_procurado; no_texto): posição do trecho (diferencia maiúsculas).\n=ESQUERDA/DIREITA(texto; n): primeiros/últimos n caracteres.\n=CÓDIGO(texto): código do 1º caractere | =CARACTUNICODE(n): caractere do código.",
+    "alt": "",
+    "enun": "Supondo que, em uma planilha Excel, tenha sido inserida a informação 123.456.789-00 na célula A1, assinale a opção que apresenta a expressão que deverá ser aplicada para que a informação de A1 seja apresentada sem os pontos e sem o hífen na célula B1.",
+    "alts": [
+      "=PROCURAR(\".\";A1)",
+      "=É.NÃO.DISP(A1)",
+      "=CONCATENAR(ESQUERDA(A1;3);DIREITA(A1;2))",
+      "=CARACTUNICODE(CÓDIGO(A1))",
+      "=SUBSTITUIR(SUBSTITUIR(A1;\".\";\"\");\"-\";\"\")"
+    ],
+    "gab": 4,
+    "com": "Gabarito: E. O SUBSTITUIR interno troca todos os pontos por vazio (\"123.456.789-00\" vira \"123456789-00\"); o externo troca o hífen por vazio, resultando em 12345678900.\nA: retorna 4, a posição do primeiro ponto.\nB: É.NÃO.DISP verifica erro #N/D e retorna FALSO.\nC: junta os 3 primeiros e os 2 últimos caracteres: \"12300\".\nD: CÓDIGO pega o código do primeiro caractere (\"1\") e CARACTUNICODE o devolve: \"1\".",
+    "fonte": "Matriz 954PC_PECB1_00 com justificativas, questão 34; gabarito oficial",
+    "tipo": "real",
+    "css": "fade rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#15222a] p-4 sm:p-5 mb-4"
+  },
+  {
+    "id": "PCPE23-35",
+    "banca": "Cebraspe",
+    "orgao": "PC-PE",
+    "cargo": "Agente de Polícia",
+    "ano": 2023,
+    "disc": "Informática",
+    "art": "Computação em Nuvem e Backup",
+    "lei": "Modelos de serviço em nuvem:\nIaaS (infraestrutura virtualizada: VMs, rede, armazenamento) | PaaS (plataforma para desenvolver e executar aplicações) | SaaS (software pronto via web) | CaaS (orquestração de containers) | FaaS / serverless (funções executadas sob demanda, disparadas por eventos; ex.: AWS Lambda, Azure Functions, Google Cloud Functions).",
+    "alt": "",
+    "enun": "Assinale a opção que apresenta o tipo de serviço de computação em nuvem que é um modelo de execução orientado a eventos e que permite que desenvolvedores criem, executem e gerenciem pacotes de aplicações sem a necessidade de se preocuparem com a manutenção da infraestrutura.",
+    "alts": [
+      "infraestrutura como serviço (IaaS)",
+      "containers como serviço (CaaS)",
+      "função como serviço (FaaS)",
+      "software como serviço (SaaS)",
+      "plataformas como serviço (PaaS)"
+    ],
+    "gab": 2,
+    "com": "Gabarito: C. Função como serviço (FaaS, ou serverless) é orientada a eventos: o desenvolvedor publica funções que o provedor executa quando um evento as dispara, sem que ele precise gerenciar servidores ou infraestrutura.\nA: IaaS entrega infraestrutura virtualizada, que o cliente gerencia.\nB: CaaS oferece orquestração de containers; o cliente ainda gerencia os containers.\nD: SaaS é a aplicação pronta para o usuário final.\nE: PaaS oferece ambiente de desenvolvimento, mas não é o modelo de execução orientado a eventos descrito.",
+    "fonte": "Matriz 954PC_PECB1_00 com justificativas, questão 35; gabarito oficial",
+    "tipo": "real",
+    "css": "fade rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#15222a] p-4 sm:p-5 mb-4"
+  },
+  {
+    "id": "PCPE23-36",
+    "banca": "Cebraspe",
+    "orgao": "PC-PE",
+    "cargo": "Agente de Polícia",
+    "ano": 2023,
+    "disc": "Informática",
+    "art": "Microsoft Office (Word, Excel, PowerPoint)",
+    "lei": "PowerPoint: Página Inicial > Novo Slide (Ctrl+M). A seta do botão exibe a galeria de layouts: Slide de Título, Título e Conteúdo, Cabeçalho da Seção, Duas Partes de Conteúdo, Comparação, Somente Título, Em branco, Conteúdo com Legenda, Imagem com Legenda.\nTamanho do slide e Formatar Tela de Fundo: guia Design. Transições: guia Transições. Impressão: Arquivo > Imprimir.",
+    "alt": "",
+    "enun": "A função Novo Slide, na faixa de opções do PowerPoint, permite escolher",
+    "alts": [
+      "as dimensões do slide.",
+      "a transição do slide.",
+      "a configuração de impressão do slide.",
+      "o layout do slide.",
+      "a formatação da tela de fundo do slide."
+    ],
+    "gab": 3,
+    "com": "Gabarito: D. O botão Novo Slide permite escolher o layout do slide a inserir (Slide de Título, Título e Conteúdo, Em branco etc.).\nA: as dimensões ficam em Design > Tamanho do Slide.\nB: a transição fica na guia Transições.\nC: a configuração de impressão fica em Arquivo > Imprimir.\nE: a formatação da tela de fundo fica em Design > Formatar Tela de Fundo.",
+    "fonte": "Matriz 954PC_PECB1_00 com justificativas, questão 36; gabarito oficial",
+    "tipo": "real",
+    "css": "fade rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#15222a] p-4 sm:p-5 mb-4"
+  },
+  {
+    "id": "PCPE23-37",
+    "banca": "Cebraspe",
+    "orgao": "PC-PE",
+    "cargo": "Agente de Polícia",
+    "ano": 2023,
+    "disc": "Informática",
+    "art": "Microsoft Office (Word, Excel, PowerPoint)",
+    "lei": "Transpor (Excel): copiar (Ctrl+C) > Colar Especial (Ctrl+Alt+V) > marcar \"Transpor\", ou Página Inicial > Colar > Transpor. Converte linhas em colunas e vice-versa.\nFunção equivalente: =TRANSPOR(matriz).\nInserir Tabela: Ctrl+Alt+T (ou Ctrl+T). Mesclar e Centralizar: Página Inicial > Alinhamento.",
+    "alt": "",
+    "enun": "planilha 1\n[Planilha] A1: José | B1: 54529\nA2: João | B2: 84113\nA3: Antônio | B3: 76348\nA4: Francisca | B4: 725642\nA5: Antônia | B5: 592815\nA6: Adriana | B6: 567968\nA7: Juliana | B7: 564706\nplanilha 2\n[Planilha] Linha 1: José | João | Antônio | Francisca | Antônia | Adriana | Juliana\nLinha 2: 54529 | 84113 | 76348 | 725642 | 592815 | 567968 | 564706\nNo Excel, para que um usuário obtenha a planilha 2 a partir da planilha 1, ele deverá selecionar as células de A1 a B7 e, então,",
+    "alts": [
+      "clicar na aba Dados e selecionar o comando Classificar de A a Z (do menor para o maior).",
+      "copiar o conteúdo dessas células e, ao colá-lo em outra célula, selecionar a opção Transpor Linhas e Colunas.",
+      "inserir tabela com o comando [Ctrl] + [Alt] + [T].",
+      "clicar, nesta ordem, na aba Página Inicial, em Estilos de Célula, em Formato do Número e, por fim, em Vírgula.",
+      "clicar na aba Página Inicial e, em seguida, em Mesclar e Centralizar."
+    ],
+    "gab": 1,
+    "com": "Gabarito: B. A planilha 2 tem os mesmos dados da planilha 1, mas com linhas e colunas invertidas (nomes na linha 1 e valores na linha 2). Isso se obtém copiando o intervalo e colando com a opção Transpor.\nA: classificar de A a Z só reordena as linhas, mantendo a disposição em colunas.\nC: inserir tabela formata o intervalo como tabela, sem transpô-lo.\nD: o estilo Vírgula só altera a formatação numérica.\nE: Mesclar e Centralizar junta as células em uma só, perdendo dados.",
+    "fonte": "Matriz 954PC_PECB1_00 com justificativas, questão 37; gabarito oficial",
+    "tipo": "real",
+    "css": "fade rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#15222a] p-4 sm:p-5 mb-4"
+  },
+  {
+    "id": "PCPE23-38",
+    "banca": "Cebraspe",
+    "orgao": "PC-PE",
+    "cargo": "Agente de Polícia",
+    "ano": 2023,
+    "disc": "Informática",
+    "art": "Redes de Computadores e Internet",
+    "lei": "Protocolos da camada de aplicação (TCP/IP):\nSMTP (envio de e-mail; portas 25, 587, 465) | POP3 (110/995) e IMAP (143/993): recebimento | HTTP/HTTPS (80/443) | FTP (20/21) | SIP (sessões multimídia/VoIP, 5060) | RTSP (controle de streaming, 554) | DNS (53).",
+    "alt": "",
+    "enun": "Assinale a opção que apresenta protocolo de aplicação que funciona ao nível mais elevado da pilha TCP/IP e que é um protocolo ASCII muito simples, utilizado para envio de emails transacionais.",
+    "alts": [
+      "SIP (session initiation protocol)",
+      "FTP (file transfer protocol)",
+      "HTTP (hypertext transfer protocol)",
+      "SMTP (simple mail transfer protocol)",
+      "RTSP (real-time streaming protocol)"
+    ],
+    "gab": 3,
+    "com": "Gabarito: D. O SMTP é o protocolo de aplicação, baseado em comandos de texto ASCII simples, usado para enviar e-mails, inclusive os transacionais (confirmações e notificações automáticas).\nA: SIP inicia e gerencia sessões multimídia, como chamadas VoIP.\nB: FTP transfere arquivos.\nC: HTTP transfere páginas e recursos da web.\nE: RTSP controla servidores de streaming de mídia.",
+    "fonte": "Matriz 954PC_PECB1_00 com justificativas, questão 38; gabarito oficial",
+    "tipo": "real",
+    "css": "fade rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#15222a] p-4 sm:p-5 mb-4"
+  }
+]
