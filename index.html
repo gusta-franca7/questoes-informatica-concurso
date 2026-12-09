@@ -91,6 +91,24 @@ select,input[type=search],textarea{font:inherit;font-size:16px;color:var(--ink);
 .msg.err{color:var(--red)}.msg.ok{color:var(--ok)}
 .desk-only{display:none}
 @media(min-width:900px) and (hover:hover) and (pointer:fine){.desk-only{display:revert}}
+/* ---------- caderno ---------- */
+.cad{border:1px solid var(--line);background:var(--card);border-radius:12px;overflow:hidden}
+.cad-h{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.cad-h .lb{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mute)}
+.cad-h select{width:auto;flex:1 1 220px;margin:0;font-weight:600;border:0;background:transparent;padding:6px 4px}
+.cad-pg{display:flex;align-items:center;gap:6px;padding:8px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);flex-wrap:wrap}
+.cad-pg button{font:inherit;font-size:16px;line-height:1;width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.cad-pg button:disabled{opacity:.4;cursor:default}
+.cad-pg input{font:inherit;font-size:16px;width:4em;text-align:center;padding:4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.cad-pg .st{margin-left:auto;font-variant-numeric:tabular-nums}
+.cad textarea{display:block;width:100%;margin:0;border:0;border-radius:0;resize:vertical;min-height:30em;
+  padding:4px 16px 4px 44px;font:16px/28px Inter,system-ui,sans-serif;color:var(--ink);background-color:var(--card);
+  background-image:linear-gradient(90deg,transparent 31px,light-dark(#f3b3ae,#7a3530) 31px,light-dark(#f3b3ae,#7a3530) 33px,transparent 33px),
+  repeating-linear-gradient(to bottom,transparent 0,transparent 27px,light-dark(#d6e2ea,#27404c) 27px,light-dark(#d6e2ea,#27404c) 28px);
+  background-attachment:local;background-position:0 4px}
+.cad textarea:focus{outline:2px solid var(--red);outline-offset:-2px}
+.cad-f{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px}
+.cad-f .msg{margin:0}
 @media(max-width:600px){.count{margin-left:0;width:100%}select,input[type=search]{padding:7px 8px}.panel{padding:12px}}
 </style>
 
@@ -106,6 +124,7 @@ select,input[type=search],textarea{font:inherit;font-size:16px;color:var(--ink);
     <button role="tab" data-t="q" aria-selected="true">Questões</button>
     <button role="tab" data-t="s" aria-selected="false">Simulado</button>
     <button role="tab" data-t="d" aria-selected="false">Desempenho</button>
+    <button role="tab" data-t="c" aria-selected="false">Caderno</button>
   </div>
 
   <section id="v-q">
@@ -132,6 +151,7 @@ select,input[type=search],textarea{font:inherit;font-size:16px;color:var(--ink);
 
   <section id="v-s" hidden></section>
   <section id="v-d" hidden></section>
+  <section id="v-c" hidden></section>
 </div>
 
 <script>
@@ -232,8 +252,8 @@ function renderD(){const R=Q.filter(q=>ans[key(q)]!=null),A=R.filter(q=>ans[key(
 
 /* ---------- eventos ---------- */
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;
-  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));["q","s","d"].forEach(t=>$("v-"+t).hidden=t!==b.dataset.t);
-  if(b.dataset.t==="s")renderS();if(b.dataset.t==="d")renderD()});
+  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));["q","s","d","c"].forEach(t=>$("v-"+t).hidden=t!==b.dataset.t);
+  if(b.dataset.t==="s")renderS();if(b.dataset.t==="d")renderD();if(b.dataset.t==="c")renderC()});
 ["fq","fa","fb","fo","fy","ft","fg","fs"].forEach(id=>$(id).addEventListener("input",()=>{page=0;render()}));
 $("erros").onclick=()=>{$("fs").value="e";page=0;render()};
 $("limpar").onclick=()=>{["fq","fa","fb","fo","fy","ft","fg","fs"].forEach(id=>$(id).value="");page=0;render()};
@@ -253,6 +273,47 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
   else if(t.id==="sexp")doExport(draw(),"xmsg");else if(t.id==="sexp2")doExport(sim.qs,"xmsg2");
   else if(t.id==="zero"){if(t.dataset.c){ans={};sv("qi_ans",ans);render();renderD()}else{t.dataset.c=1;t.textContent="Confirmar: apagar todo o progresso";$("zmsg").textContent="Clique de novo para confirmar. As anotações não são apagadas."}}});
 DESKQ.addEventListener("change",e=>{DESK=e.matches;if(!DESK&&$("fs").value==="w")$("fs").value="";rerender()});
+
+/* ---------- caderno ---------- */
+const CPG=100,MATS=()=>[...ARTS,"Anotações gerais"];
+let cad=ld("qi_cad",{m:"",p:{},at:{}}),cadT=null;
+const cadMat=()=>MATS().includes(cad.m)?cad.m:(cad.m=MATS()[0]);
+const cadPages=m=>cad.p[m]||(cad.p[m]=[]);
+const cadAt=m=>Math.min(CPG,Math.max(1,cad.at[m]||1));
+const cadUsed=m=>cadPages(m).filter(x=>x&&x.trim()).length;
+function cadSave(){sv("qi_cad",cad)}
+function renderC(){const m=cadMat(),pg=cadAt(m),txt=cadPages(m)[pg-1]||"",used=cadUsed(m);
+  $("v-c").innerHTML=`<p class="sub" style="margin:0 0 12px">Um caderno por matéria, com ${CPG} páginas pautadas. Tudo fica salvo neste navegador.</p>
+  <div class="cad"><div class="cad-h"><span class="lb">CADERNO</span><select id="cm" aria-label="Matéria do caderno">${MATS().map(x=>`<option ${x===m?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
+  <div class="cad-pg"><button id="cprev" aria-label="Página anterior" ${pg>1?"":"disabled"}>‹</button><label for="cpn">Página</label><input id="cpn" type="number" inputmode="numeric" min="1" max="${CPG}" value="${pg}"><span>de ${CPG}</span><button id="cnext" aria-label="Próxima página" ${pg<CPG?"":"disabled"}>›</button><span class="st" id="cst"></span></div>
+  <textarea id="ctx" aria-label="Página ${pg} do caderno de ${esc(m)}" placeholder="Escreva aqui seus resumos, fórmulas e macetes desta matéria…">${esc(txt)}</textarea></div>
+  <div class="cad-f"><span class="count" style="margin:0" id="cinfo">Salvo neste navegador · ${used} ${used===1?"pág. usada":"pág. usadas"}</span><button class="btn pri" id="cpdf" ${used?"":"disabled"}>Baixar PDF para imprimir</button><span class="msg" id="cmsg"></span></div>`}
+function cadGo(n){const m=cadMat();cad.at[m]=Math.min(CPG,Math.max(1,n));cadSave();renderC()}
+function cadHTML(m){const P=cadPages(m).map((t,i)=>[i+1,t]).filter(([,t])=>t&&t.trim());
+  const pages=P.map(([n,t])=>`<section class="pg"><div class="h"><b>${esc(m)}</b><span>Página ${n}</span></div><div class="t">${esc(t)}</div></section>`).join("");
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Caderno - ${esc(m)}</title><style>
+  @page{size:A4;margin:16mm 14mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;color:#121212;font:15px/28px Arial,Helvetica,sans-serif}
+  .pg{break-after:page;max-width:760px;margin:0 auto 24px}.pg:last-child{break-after:auto}
+  .h{display:flex;justify-content:space-between;border-bottom:2px solid #e3120b;font-size:13px;line-height:1.4;padding-bottom:6px;margin-bottom:6px}
+  .t{white-space:pre-wrap;overflow-wrap:anywhere;min-height:240mm;padding-left:36px;background-image:linear-gradient(90deg,transparent 26px,#f3b3ae 26px,#f3b3ae 28px,transparent 28px),repeating-linear-gradient(to bottom,transparent 0,transparent 27px,#d6e2ea 27px,#d6e2ea 28px)}
+  </style></head><body>${pages}</body></html>`}
+async function cadPDF(){const m=cadMat(),msg=$("cmsg"),html=cadHTML(m),fname="Caderno "+m.replace(/[^\p{L}\p{N} ]/gu,"").trim()+" "+today()+".html";
+  msg.className="msg";msg.textContent="Preparando…";
+  let dl=null;try{dl=window.claude?.use?await window.claude.use("downloads"):null}catch(e){}
+  if(dl){try{await dl.save({filename:fname,data:html});msg.className="msg ok";msg.textContent="Arquivo salvo. Abra-o e use Imprimir › Salvar como PDF."}catch(e){msg.className="msg err";msg.textContent=e&&e.code==="declined"?"Download cancelado.":"Não foi possível salvar agora."}return}
+  try{const f=document.createElement("iframe");f.setAttribute("aria-hidden","true");f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.appendChild(f);
+    const d=f.contentWindow.document;d.open();d.write(html);d.close();
+    setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print();msg.className="msg ok";msg.textContent="Na janela de impressão, escolha “Salvar como PDF”."}catch(e){cadBlob(html,fname,msg)}setTimeout(()=>f.remove(),60000)},250)}
+  catch(e){cadBlob(html,fname,msg)}}
+function cadBlob(html,fname,msg){try{const u=URL.createObjectURL(new Blob([html],{type:"text/html"})),a=document.createElement("a");a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);msg.className="msg ok";msg.textContent="Arquivo baixado. Abra-o e use Imprimir › Salvar como PDF."}catch(e){msg.className="msg err";msg.textContent="Não foi possível gerar o PDF neste navegador."}}
+$("v-c").addEventListener("change",e=>{const t=e.target;if(t.id==="cm"){cad.m=t.value;cadSave();renderC()}else if(t.id==="cpn"){cadGo(parseInt(t.value,10)||1)}});
+$("v-c").addEventListener("keydown",e=>{if(e.target.id==="cpn"&&e.key==="Enter"){e.preventDefault();cadGo(parseInt(e.target.value,10)||1)}});
+$("v-c").addEventListener("input",e=>{if(e.target.id!=="ctx")return;const m=cadMat(),P=cadPages(m),i=cadAt(m)-1;while(P.length<i)P.push("");P[i]=e.target.value;
+  while(P.length&&!(P[P.length-1]||"").trim())P.pop();$("cst").textContent="Salvando…";clearTimeout(cadT);
+  cadT=setTimeout(()=>{cadSave();$("cst").textContent="Salvo";const u=cadUsed(m);$("cinfo").textContent="Salvo neste navegador · "+u+" "+(u===1?"pág. usada":"pág. usadas");$("cpdf").disabled=!u},400)});
+$("v-c").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const m=cadMat();
+  if(t.id==="cprev")cadGo(cadAt(m)-1);else if(t.id==="cnext")cadGo(cadAt(m)+1);else if(t.id==="cpdf")cadPDF()});
+addEventListener("pagehide",()=>{if(cadT){clearTimeout(cadT);cadSave()}});
 
 /* ---------- tema claro/escuro ---------- */
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';

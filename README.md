@@ -15,6 +15,7 @@ Cada questão traz ficha técnica (atalhos, fórmulas, definições), observaç�
 - **Exportar** (dentro do Simulado): baixa um caderno `.html` (imprimir ou salvar em PDF, com folha de respostas e gabarito comentado opcional) ou um `.json`, só com as questões dos filtros escolhidos
 - Desempenho por tópico
 - Anotações por questão (apenas no computador)
+- **Caderno** por matéria: 100 páginas pautadas, salvas no navegador, com botão "Baixar PDF para imprimir"
 
 Progresso e anotações ficam salvos no `localStorage` do navegador.
 
