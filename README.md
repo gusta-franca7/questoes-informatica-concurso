@@ -1,8 +1,8 @@
 # Questões de Informática para Concursos
 
-Banco de 162 questões de Informática para concursos policiais e de tribunais (PF, PRF, PC, PM, Polícia Penal, Guarda Municipal, TJ):
+Banco de 200 questões de Informática para concursos policiais e de tribunais (PF, PRF, PC, PM, Polícia Penal, Guarda Municipal, TJ, Câmara dos Deputados, INSS):
 
-- **107 questões de provas reais** (FGV, Vunesp, Cebraspe, IBFC, CPCON e outras), com gabarito oficial conferido;
+- **145 questões de provas reais** (FGV, Vunesp, Cebraspe, IBFC, CPCON e outras), com gabarito oficial conferido;
 - **55 questões inéditas de Inteligência Artificial**, geradas por IA no estilo Cebraspe e FGV, marcadas como "Inédita · gerada por IA" (sem gabarito oficial de banca).
 
 Cada questão traz ficha técnica (atalhos, fórmulas, definições), observação de diferença de versão quando existe e comentário de todas as alternativas.
@@ -23,8 +23,8 @@ Progresso e anotações ficam salvos no `localStorage` do navegador.
 | Arquivo | Conteúdo |
 |---|---|
 | `index.html` | O site inteiro (HTML, CSS e JavaScript, sem build) |
-| `questoes.json` | As 162 questões usadas pelo site |
-| `lotes/` | Os lotes originais (1 a 4 e 6 de provas reais, 5 de IA) |
+| `questoes.json` | As 200 questões usadas pelo site |
+| `lotes/` | Os lotes originais (1 a 4, 6 e 7 de provas reais, 5 de IA) |
 
 ## Formato de cada questão
 
